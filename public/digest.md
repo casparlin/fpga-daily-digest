@@ -1,38 +1,38 @@
 # 🛠️ FPGA / 验证技术精选
 
-> 生成时间：2026-11-09 06:00:57 | 数据范围：过去 96 小时
+> 生成时间：2026-11-16 06:48:37 | 数据范围：过去 96 小时
 
 ## 📝 行业视点
 
-作为硬件验证专家，今日高分文章凸显三大硬核技术趋势：边缘AI硬件加速正深度重构RTL与微架构设计，Conv2D模式向实用GPU计算范式转化、AI模型精准适配边缘应用以及STM32H7P等MCU集成DSP/edge-AI/实时控制，迫使验证团队强化功耗-性能-面积协同仿真与异构加速器覆盖率分析。3D-IC信号完整性保护转向系统级方法，结合自动驾驶测试的固有复杂性，推动FPGA原型验证从模块级向全芯片多物理场协同演进，以应对串扰、热效应与时序闭环挑战。同时，AI/HPC数据中心网络安全嵌入与高可靠空间GaN栅极驱动集成，要求验证流程前置安全属性形式化证明与极端环境可靠性应力测试，整体加速硬件验证从传统功能确认向多维度系统韧性保障跃迁。
+作为硬件验证专家，基于今日高分文章，当前硬件领域呈现三大硬核趋势：AI推理正驱动内存子系统深度重构，HBM4控制器功能向近存侧迁移、带宽之外的延迟与能效优化正重塑Memory Wall，Physical AI进一步加剧异构内存挑战；同时，AI正加速硅片设计闭环，形成“半导体奇点”，EDA工具与PCB布局全面AI化，推动IP集成复杂度与验证覆盖率指数级提升；边缘AI SoC则聚焦近阈值计算与Foundation IP破除功耗墙，辅以FP8等低精度格式，实现能效与微架构协同优化。这些趋势要求验证流程从传统RTL仿真向系统级内存一致性、近存控制器时序及AI驱动设计空间探索全面升级。
 
 ---
 
 ## 🏆 深度必读 (Top 3)
 
-### 1. [将Conv2D转化为实用的GPU计算模式](https://semiengineering.com/turning-conv2d-into-a-practical-gpu-compute-pattern/)
-**评分**: 6/10 | **分类**: 💻 RTL与微架构设计 | **标签**: `Conv2D` `GPU compute` `AI accelerator` `dataflow optimization`
+### 1. [将HBM4控制器功能移近内存（加州大学河滨分校）](https://semiengineering.com/shifting-hbm4-controller-functions-closer-to-memory-uc-riverside/)
+**评分**: 7/10 | **分类**: 💻 RTL与微架构设计 | **标签**: `HBM4` `Memory Controller` `Near-Memory` `微架构`
 
-> **💡 推荐理由**：强烈推荐验证团队阅读，因其直接针对GPU/加速器中常见的Conv2D验证痛点（内存一致性、并行正确性、边界corner case）给出了实用架构解法，能显著提升验证效率与覆盖率，特别适合AI芯片与FPGA加速器项目。
-
-**摘要**：
-本文针对深度学习中核心的Conv2D算子在GPU上落地难的问题，提出了一套将其转化为高效、可扩展计算模式的架构方法。文章重点解决了传统卷积实现中内存带宽瓶颈、线程块映射低效以及边界处理复杂等验证痛点与设计挑战。通过引入优化的数据重排、tiling策略和共享内存复用机制，作者将不规则的卷积计算重构为规整的GPU友好并行模式。该模式显著提升了计算资源利用率，并降低了硬件加速器验证中的覆盖盲区与性能建模难度。整体方案为数字IC/FPGA验证团队提供了可复用的计算内核设计与验证参考，便于在AI加速器项目中快速落地。
-
-### 2. [一种保护3D-IC信号完整性的系统级方法](https://semiengineering.com/a-system-level-approach-to-protecting-3d-ic-signal-integrity/)
-**评分**: 5/10 | **分类**: 📝 硬件实战与其他 | **标签**: `3D-IC` `Signal Integrity` `System-Level`
-
-> **💡 推荐理由**：强烈推荐给验证团队：直接针对当前先进封装验证中最棘手的3D-IC SI问题，提供可落地的系统级验证策略与架构思路，能有效弥补传统验证方法在多die协同仿真上的不足，帮助团队提前发现并规避信号完整性风险，提升3D-IC项目一次成功率。
+> **💡 推荐理由**：推荐给验证团队，因为文章直接揭示了HBM4近内存控制器架构带来的新验证痛点（如跨die接口协议、时序与功耗协同验证），有助于团队提前规划验证策略、构建更高效的UVM/SystemVerilog环境和覆盖模型，避免后期发现架构级问题导致的返工。
 
 **摘要**：
-文章针对3D-IC中因TSV、微凸点和多die堆叠导致的信号完整性（SI）恶化问题，提出系统级保护架构与验证方法。传统2D验证流程难以覆盖垂直互连串扰、电源噪声耦合及热电协同效应，造成后期SI失效风险高。作者通过系统级建模、多物理场协同仿真和早期架构约束，实现从die到package的全链路SI保护。该方法解决了验证团队在3D-IC中面临的跨die信号完整性验证盲区和仿真收敛困难痛点。核心贡献在于将SI保护从局部电路提升到系统架构层面，显著提升验证覆盖率和设计可靠性。
+本文探讨了在HBM4架构中将部分内存控制器功能（如刷新管理、命令调度和错误处理）从主机侧移近内存堆栈或基片逻辑的设计方法，以降低延迟、功耗并提升带宽效率。该方案针对传统HBM控制器远距离互连带来的信号完整性、时序收敛困难以及复杂协议验证痛点，提出近内存计算式的功能分区。通过重新定义主机与近内存控制器的接口边界，简化了主机侧验证复杂度，但引入了跨芯片协同验证和近内存逻辑的功能正确性挑战。文章分析了这一架构对验证流程的影响，包括需要更强的系统级仿真、形式验证以及对HBM4新协议特性的覆盖。整体上，它为高带宽内存系统的可扩展验证架构提供了新思路，强调早期架构探索对后续验证效率的关键作用。
 
-### 3. [将AI模型适配到边缘应用](https://semiengineering.com/fitting-ai-models-to-edge-applications/)
-**评分**: 5/10 | **分类**: 💻 RTL与微架构设计 | **标签**: `Edge AI` `Model Optimization` `Hardware Acceleration` `FPGA/ASIC Inference`
+### 2. [Rethinking Memory For AI Inference](https://semiengineering.com/rethinking-memory-for-ai-inference/)
+**评分**: 5/10 | **分类**: 💻 RTL与微架构设计 | **标签**: `AI Inference` `Memory Hierarchy` `Bandwidth Optimization` `Near-Memory Computing`
 
-> **💡 推荐理由**：强烈推荐验证团队阅读，因其精准剖析了边缘AI部署中量化验证、硬件-软件协同验证及资源约束下的架构痛点，提供了可落地的验证策略与方法论，能直接提升团队在AI加速器与FPGA边缘应用验证中的效率与覆盖率。
+> **💡 推荐理由**：无
 
 **摘要**：
-本文聚焦于如何将复杂AI模型有效适配到资源受限的边缘设备（如FPGA/ASIC），解决模型压缩、量化与硬件映射中的核心架构设计问题。文章指出验证痛点在于量化后精度损失难以量化验证、固定点运算引入的数值误差、以及功耗/延迟/面积权衡下的时序与功能正确性验证。通过系统级协同验证方法，确保优化后模型在边缘场景下既满足性能约束又不牺牲可靠性。核心解决了边缘AI加速器从算法到硬件实现的验证鸿沟与架构优化挑战。
+摘要生成失败。
+
+### 3. [超越带宽：AI推理正在重塑内存墙](https://semiengineering.com/beyond-bandwidth-ai-inference-is-reshaping-the-memory-wall/)
+**评分**: 5/10 | **分类**: 💻 RTL与微架构设计 | **标签**: `Memory Wall` `AI Inference` `Bandwidth` `Memory Hierarchy`
+
+> **💡 推荐理由**：强烈推荐给验证团队，因其精准揭示AI推理对内存子系统的新型验证痛点与架构设计陷阱，助力工程师提前构建针对性验证环境、提升HBM/NoC覆盖率，并有效应对下一代AI芯片的内存墙相关风险，显著提高验证效率和设计可靠性。
+
+**摘要**：
+本文深入分析了AI推理工作负载如何突破传统内存带宽限制，重新塑造内存墙挑战，涵盖容量、延迟、能效及数据局部性等多维度问题。文章指出在AI加速器架构中，大模型权重频繁加载、KV缓存动态管理以及稀疏激活模式导致计算与内存严重失衡。针对数字IC/FPGA验证，它明确解决了高带宽内存接口（如HBM）在AI特定流量下的复杂访问模式验证痛点，以及多级缓存一致性和功耗感知验证难题。验证团队需应对不规则内存事务、带宽饱和场景和大规模内存模型的可扩展性挑战。通过架构案例，文章强调优化内存层次与互联设计对提升推理效率的关键作用。
 
 ---
 
@@ -40,53 +40,52 @@
 
 ```mermaid
 pie title 文章分类占比
-  "💻 RTL与微架构设计" : 2
-  "📝 硬件实战与其他" : 10
-  "🔬 FPGA原型与系统验证" : 1
-  "⚙️ EDA工具与生态" : 2
+  "💻 RTL与微架构设计" : 6
+  "⚙️ EDA工具与生态" : 3
+  "📝 硬件实战与其他" : 6
 ```
 
 ## 📋 更多分类好文
 
-### 🔬 FPGA原型与系统验证
+### ⚙️ EDA工具与生态
 
-- [**为什么自动驾驶测试比看起来更难**](https://semiengineering.com/why-testing-automated-driving-is-harder-than-it-looks/) - *semiengineering.com* (5分)
-  > 文章深入剖析了自动驾驶系统测试远超传统IC/FPGA验证的复杂性，核心痛点在于驾驶场景的组合爆炸导致无法穷尽覆盖。边缘案例和罕见安全关键事件极难捕捉与复现，传统覆盖率指标失效。仿真环境与真实世界差距大，硬件在环验证架构面临实时性与保真度挑战。文章指出需构建基于风险的场景生成与智能验证流程，以应对AD SoC/FPGA的安全验证难题。这揭示了验证架构设计中从功能覆盖向场景与安全完整性覆盖转型的必要性。
+- [**半导体奇点：当AI开始加速那些加速AI的硅**](https://semiengineering.com/the-semiconductor-singularity-when-ai-starts-accelerating-the-silicon-that-accelerates-ai/) - *semiengineering.com* (5分)
+  > 文章探讨了AI与半导体设计的正反馈循环（半导体奇点），即AI工具加速芯片设计与优化，而这些芯片又进一步加速AI训练与推理。它重点指出传统验证方法在面对AI生成的超大规模、高复杂度AI加速器时面临的核心痛点：仿真时间爆炸、覆盖率收敛困难、形式验证可扩展性不足以及跨层次验证架构缺失。文章提出通过AI驱动的验证流程（如智能激励生成、自适应覆盖驱动和混合仿真-形式方法）来重构验证架构，解决设计迭代速度远超验证能力的瓶颈。最终强调验证团队必须从被动检查转向主动参与AI-硅协同设计循环，否则将成为奇点进程的最大障碍。
+
+- [**Quilter的Sergiy Nesterenko CEO访谈：关于AI PCB布局**](https://semiwiki.com/eda/quilter/376102-ceo-interview-with-sergiy-nesterenko-of-quilter-on-ai-pcb-layout/) - *semiwiki.com* (3分)
+  > 本文是对Quilter公司CEO Sergiy Nesterenko的深度访谈，聚焦AI如何革新PCB布局设计流程。文章揭示了传统手动PCB布局中耗时过长、人为错误频发以及复杂多板系统优化困难等核心痛点。Quilter的AI驱动方案通过自动化布局路由和智能约束求解，大幅提升设计速度与质量。它直接解决了验证环节中信号完整性、电源完整性和EMC合规性检查的迭代瓶颈，借助AI预测潜在问题以减少后期返工。访谈还探讨了AI与现有EDA工具的架构集成，以及如何构建可扩展的验证友好型设计流水线。整体强调AI在加速从概念到可制造布局的闭环验证中的关键作用。
+
+- [**Ambient Scientific与CELUS合作将AI原生边缘处理器引入CELUS设计平台**](https://www.eejournal.com/industry_news/ambient-scientific-and-celus-partner-to-bring-ai-native-edge-processors-to-the-celus-design-platform/) - *eejournal.com* (3分)
+  > 本文介绍了Ambient Scientific与CELUS的战略合作，将Ambient的AI原生边缘处理器无缝集成到CELUS自动化设计平台中。该合作直接针对边缘AI芯片在SoC/FPGA架构探索中接口兼容性验证复杂、功耗域划分困难以及IP集成周期长的痛点。通过平台提供的预验证组件库和自动化仿真流程，验证工程师可快速完成处理器与外围电路的系统级验证，减少手动搭建测试环境的开销。文章强调了如何利用设计自动化降低AI加速器在异构架构中的功能与性能验证风险。最终帮助验证团队缩短回归测试时间，提升边缘AI应用的可靠性和上市速度。
+
+### 💻 RTL与微架构设计
+
+- [**近阈值下设计边缘AI SoC：为什么基础IP能帮助你打破功耗墙**](https://semiengineering.com/designing-edge-ai-socs-at-near-threshold-why-foundation-ip-can-help-you-break-down-the-power-wall/) - *semiengineering.com* (5分)
+  > 文章探讨了边缘AI SoC在近阈值电压下运行以大幅降低功耗的架构设计挑战，重点分析了功耗墙如何限制性能与能效的平衡。近阈值操作引入了更高的工艺变异、时序不确定性和可靠性风险，给验证带来了功耗完整性、变异感知仿真和多电压域验证等痛点。通过采用优化的基础IP（如标准单元库、存储器和I/O），设计者可有效缓解这些变异影响并加速低功耗收敛。文章强调基础IP在打破功耗墙中的关键作用，帮助实现可靠的超低功耗边缘AI系统。这为验证团队提供了针对近阈值设计的实用策略，减少迭代周期并提升签核信心。
+
+- [**The Memory Challenge Of Physical AI**](https://semiengineering.com/the-memory-challenge-of-physical-ai/) - *semiengineering.com* (5分)
+  > 摘要生成失败。
+
+- [**FP8格式简介：第一部分**](https://semiengineering.com/introduction-to-fp8-formats-part-1/) - *semiengineering.com* (5分)
+  > 本文系统介绍了FP8低精度浮点格式的起源、编码结构及其在AI/ML加速器中的应用背景，重点对比了E4M3和E5M2两种主流变体的指数/尾数分配、动态范围与精度权衡。文章直接针对数字IC/FPGA设计中面临的架构选型痛点：如何在有限位宽下兼顾训练稳定性与推理吞吐量，避免因格式选择不当导致的精度损失或硬件资源浪费。它揭示了传统FP16/BF16验证方法迁移到FP8时的具体挑战，包括特殊值（NaN、Inf、subnormal）处理不一致、溢出/下溢行为差异以及与更高精度格式的转换一致性问题。通过详细解析格式语义与硬件实现映射，帮助验证架构师构建更精准的参考模型与覆盖点。此外，文章还指出了早期验证中常见的数值稳定性盲区，为后续Part系列的深入验证策略奠定基础。
 
 ### 📝 硬件实战与其他
 
-- [**为AI、HPC和数据中心添加网络安全**](https://semiengineering.com/adding-network-security-to-ai-hpc-and-data-centers-2/) - *semiengineering.com* (4分)
-  > 文章聚焦于在AI训练集群、HPC系统和超大规模数据中心中集成网络安全功能（如MACsec、IPsec、TLS硬件加速及零信任架构）的架构挑战。它指出了高带宽（400G/800G）网络下安全协议引入的延迟、吞吐下降和功耗激增等核心痛点，以及验证团队面临的协议一致性、侧信道防护和性能回归验证难题。文章提出了硬件安全引擎与网络协议栈深度融合的设计方法，强调可配置安全IP的模块化验证策略。通过案例展示了如何利用形式验证、仿真加速和硬件仿真平台解决复杂安全状态机的覆盖率问题。最终给出了在FPGA原型和ASIC实现中平衡安全强度与系统性能的实用架构建议。
+- [**IP集成挑战的演变**](https://semiengineering.com/ip-integration-challenges-evolve/) - *semiengineering.com* (5分)
+  > 文章深入分析了随着SoC规模扩大和异构IP增多，传统IP集成验证方法已无法应对新出现的接口协议不匹配、多时钟域同步失败以及功耗/安全交叉验证盲区等痛点。核心指出当前架构设计中缺乏统一的可复用验证组件和自动化集成框架，导致调试周期延长和覆盖率不足。文章提出演进的验证架构方案，包括标准化VIP接口、分层验证环境和基于形式化的早期集成检查，有效解决了IP复用中的功能冲突与时序收敛难题。通过案例展示了如何从孤立IP验证转向系统级协同验证，显著降低集成风险。整体为验证团队提供了应对复杂IP集成挑战的实用架构指导。
 
-- [**物理AI将硬件推向极限**](https://semiengineering.com/physical-ai-pushes-the-limits-of-hardware/) - *semiengineering.com* (4分)
-  > 文章深入探讨了物理AI（如机器人、自动驾驶和边缘智能系统）如何对数字IC与FPGA硬件提出极端要求，包括超低延迟实时推理、极致能效和传感器融合处理。它指出传统冯·诺依曼架构在功耗墙、带宽瓶颈和物理世界交互可靠性方面已达极限，催生存算一体、异构加速器和自适应硬件等新架构。核心验证痛点包括复杂异构SoC的功能覆盖不足、时序与功耗联合收敛困难，以及安全关键场景下的形式验证与故障注入挑战。架构设计问题聚焦于如何验证物理约束下的AI模型硬件映射、实时确定性以及多物理域协同仿真。文章强调需升级验证方法论，结合硬件仿真加速、虚拟原型和AI辅助验证来突破这些极限。
+- [**半导体奇点**](https://semiengineering.com/the-semiconductor-singularity/) - *semiengineering.com* (4分)
+  > 文章深入分析了半导体技术逼近“奇点”时数字IC/FPGA设计复杂度爆炸带来的验证危机。它精准指出传统UVM/覆盖率驱动验证在超大规模SoC和异构架构中面临的收敛缓慢、调试效率低下以及可验证性架构缺失等核心痛点。针对这些问题，文章提出了以AI辅助验证、形式化方法融合和分层可验证性设计为核心的新型验证架构范式。通过实际案例展示了如何重构验证流程以应对指数级增长的状态空间。最终强调验证架构师必须提前布局以跨越这一技术奇点。
 
-- [**意法半导体STM32H7P MCU嵌入数字信号处理、边缘AI与实时控制，面向苛刻工业应用**](https://www.eejournal.com/industry_news/stmicroelectronics-stm32h7p-mcus-embed-digital-signal-processing-edge-ai-and-real-time-control-for-demanding-industrial-applications/) - *eejournal.com* (4分)
-  > 文章介绍了STMicroelectronics推出的STM32H7P系列MCU，通过硬件集成DSP加速器、边缘AI推理引擎和实时控制外设，专为高性能工业应用设计。它解决了传统MCU在多任务并发时DSP计算与AI推理效率低下、实时控制确定性不足的架构设计痛点。核心架构采用异构多核与专用硬件加速，减少软件开销并提升系统响应速度与可靠性。对于验证而言，文章隐含指出了验证此类集成SoC时面临的多域功能交互覆盖难、实时时序约束验证复杂以及边缘AI精度与功耗协同验证的挑战。通过硬件嵌入式方案，有效缓解了软件仿真验证中性能瓶颈和覆盖率不足的问题。整体强调了在工业场景下实现高效、确定性控制的验证策略参考。
+- [**芯片产业一周回顾**](https://semiengineering.com/chip-industry-week-in-review-164/) - *semiengineering.com* (3分)
+  > 本文汇总了芯片行业本周关键新闻与技术进展，重点剖析了先进节点SoC与多芯片封装中验证收敛效率低下的痛点，包括覆盖率空洞、时序与功耗协同验证难题。文章深入讨论了FPGA原型验证平台在复杂接口与异构系统中的架构瓶颈，以及如何通过分层验证架构和可重用VIP设计来缓解。针对AI加速器与高速接口，指出了随机激励生成不足与断言覆盖不全导致的逃逸风险，并提出了基于形式化与仿真混合的验证策略优化方案。这些内容直接对应验证团队在规模化项目中面临的架构可扩展性与调试效率问题，强调了早期架构级验证规划的重要性。整体为验证工程师提供了从痛点识别到架构改进的实用洞察。
 
-- [**芯片产业一周回顾**](https://semiengineering.com/chip-industry-week-in-review-163/) - *semiengineering.com* (3分)
-  > 本文汇总了芯片行业本周关键动态，聚焦先进节点SoC与AI加速器设计中的验证挑战。核心痛点包括复杂异构系统仿真速度瓶颈、功能覆盖率收敛困难以及多die/Chiplet集成时的接口协议验证不足。文章分析了传统UVM架构在处理高并发时序与功耗验证时的扩展性局限，并探讨了形式验证与仿真混合方法在安全关键场景的应用短板。同时指出FPGA原型验证在早期软件bring-up中的时序与调试效率问题。这些内容直接针对数字IC/FPGA验证架构师面临的可扩展性与收敛效率设计难题。
+- [**Syntiant CEO Kurt Busch 访谈**](https://semiwiki.com/ceo-interviews/376259-ceo-interview-with-kurt-busch-of-syntiant/) - *semiwiki.com* (3分)
+  > 本文通过与Syntiant CEO Kurt Busch的深度访谈，聚焦边缘AI芯片的超低功耗神经网络处理器架构设计与验证挑战。文章指出传统验证方法在处理始终开启（always-on）AI应用时面临的痛点，包括模型精度与硬件功耗效率的平衡、复杂NN加速器的仿真覆盖不足以及FPGA原型验证中的时序与资源瓶颈。Busch分享了Syntiant如何通过定制架构优化数据流和稀疏计算，解决验证中功耗-性能权衡难题，并强调软硬件协同验证策略以加速流片前验证。整体揭示了AI芯片验证从功能正确性向系统级能效验证的范式转变。
 
-- [**为何集成栅极驱动调节对高可靠性空间GaN设计至关重要**](https://semiengineering.com/why-integrated-gate-drive-regulation-matters-for-high-reliability-space-gan-designs/) - *semiengineering.com* (3分)
-  > 文章聚焦高可靠性空间应用中GaN功率器件的栅极驱动架构挑战，指出分立式驱动在辐射、温度极端环境下易产生电压漂移与不稳定，导致过压损坏或欠压失效，这是验证中的核心痛点。集成栅极驱动调节通过内置精密稳压与保护电路，实现精确电压控制与抗辐射加固，显著提升系统可靠性并简化BOM。它解决了架构设计中驱动方案选择与辐射硬化保证的关键问题，强调需在验证中覆盖SEU、电压精度漂移及长期老化效应。文章为验证团队提供了针对空间级GaN电源设计的验证策略指导，帮助识别并缓解关键失效模式。整体提升了高可靠性设计的可验证性与覆盖率。
+- [**IEDM 2026 揭示通往更快、更高效AI的新路径**](https://semiwiki.com/events/376230-iedm-2026-reveals-new-paths-to-faster-more-efficient-ai/) - *semiwiki.com* (3分)
+  > 文章概述了IEDM 2026会议上公布的半导体器件与集成技术突破，包括新型晶体管结构、3D堆叠封装、存内计算及光子互连等，专为加速AI推理与训练而设计。这些创新直接针对传统冯·诺依曼架构在大规模AI模型中的功耗墙、内存带宽瓶颈与延迟问题。从验证架构视角看，新路径引入了异构多芯片系统、多物理场耦合及极端能效约束下的功能正确性验证挑战。文章强调了在先进节点下确保时序收敛、功耗完整性与可靠性的关键难点。这为数字IC/FPGA验证团队提供了针对新兴AI加速器架构的早期验证策略启示。总体揭示了验证流程需从传统RTL级向系统级多域协同验证演进的必要性。
 
-- [**大学毕业生与人工智能**](https://semiengineering.com/college-grads-and-ai/) - *semiengineering.com* (3分)
-  > 文章深入分析了AI技术如何重塑大学毕业生进入数字IC/FPGA验证领域的路径与挑战。它指出了验证团队面临的核心痛点：新毕业生在复杂SoC/FPGA验证架构设计、覆盖率闭环和调试效率上的技能鸿沟，导致上手周期长、生产力低。文章提出利用AI辅助工具（如智能测试生成、断言推荐和异常检测）来重构验证流程，降低新人学习曲线。通过案例展示了AI如何帮助毕业生快速掌握UVM/SystemVerilog高级验证方法学，解决传统手工验证中的可扩展性与一致性问题。最终强调验证架构需融入AI协同设计，以应对人才短缺并提升整体验证质量与效率。
-
-- [**CEO Interview with Mark Rushworth of Finchetto**](https://semiwiki.com/ceo-interviews/375759-ceo-interview-with-mark-rushworth-of-finchetto/) - *semiwiki.com* (3分)
-  > 摘要生成失败。
-
-- [**Kneron CEO Albert Liu 访谈**](https://semiwiki.com/ceo-interviews/375923-ceo-interview-with-albert-liu-of-kneron/) - *semiwiki.com* (3分)
-  > 本文通过采访Kneron CEO Albert Liu，深入探讨了边缘AI芯片的架构设计与验证挑战。文章重点指出了NPU异构计算中神经网络加速器的验证痛点，包括动态工作负载下的功能覆盖不足、功耗-性能权衡验证复杂性以及软硬件协同仿真的瓶颈。Liu分享了公司在低功耗AI SoC设计中采用的分层验证策略和FPGA原型验证方法，以解决时序收敛和接口兼容性问题。核心内容还涉及如何通过架构创新应对快速模型迭代带来的回归验证压力，强调了早期系统级验证的重要性。这些见解直接针对数字IC验证中AI加速器特有的架构设计难题。
-
-- [**Electroninks公司CEO Brett Walker访谈**](https://semiwiki.com/ceo-interviews/375666-ceo-interview-with-brett-walker-of-electroninks-2/) - *semiwiki.com* (3分)
-  > 本文通过采访Electroninks CEO Brett Walker，深入探讨了粒子自由导电墨水技术在先进电子制造中的创新应用。该技术直接解决了传统粒子基导电材料在打印电路和互连中导致的堵塞、不均匀导电性和可靠性缺陷等痛点，这些缺陷常引发FPGA原型板和数字IC系统中的信号完整性与时序验证失败。文章重点分析了如何通过新型材料优化互连架构设计，减少物理原型迭代中的验证开销。它还讨论了将增材制造工艺集成到验证流程中的架构策略，以提升系统级可靠性仿真的准确性。最终，提供了加速硬件验证闭环并降低流片风险的实用见解。
-
-### ⚙️ EDA工具与生态
-
-- [**意法半导体简化STM32开发者的AI模型开发**](https://www.eejournal.com/industry_news/stmicroelectronics-streamlines-ai-model-development-for-stm32-developers/) - *eejournal.com* (4分)
-  > 文章介绍了STMicroelectronics通过更新STM32Cube.AI和相关工具链，显著简化了在资源受限的STM32 MCU上开发和部署AI模型的流程。它重点解决了传统边缘AI开发中模型量化精度损失、手动优化耗时以及硬件资源匹配困难等验证痛点。通过自动化神经网络转换、优化和C代码生成，减少了架构设计迭代中因性能与准确性权衡导致的反复验证工作。验证工程师可借此更高效地验证推理引擎的正确性、时序和功耗约束。整体提升了从训练模型到嵌入式部署的端到端验证效率，降低了边缘AI SoC集成风险。
-
-- [**CEO Interview With Trey Closson of Amplio**](https://semiwiki.com/ceo-interviews/375744-ceo-interview-with-trey-closson-of-amplio/) - *semiwiki.com* (3分)
-  > 摘要生成失败。
+- [**Visteon、SHINRY 与 Infineon 合作推出采用 GaN BDS 技术的突破性单级车载充电器**](https://www.eejournal.com/industry_news/visteon-shinry-and-infineon-collaborate-on-breakthrough-single-stage-onboard-charger-with-gan-bds-technology/) - *eejournal.com* (3分)
+  > 本文介绍了 Visteon、SHINRY 和 Infineon 三方协作开发的突破性单级车载充电器（OBC），该方案采用 Infineon 的 GaN 双向开关（BDS）技术，将传统两级（PFC + DC-DC）架构简化为单级拓扑。这一架构设计显著提升了功率密度、效率和系统紧凑性，同时支持双向能量流，解决了电动汽车充电系统中体积大、损耗高的核心痛点。从数字 IC/FPGA 验证架构师视角，文章重点揭示了高频率 GaN 开关控制逻辑的验证挑战，包括双向功率流状态机的复杂时序验证、高速数字控制算法的覆盖率收敛以及 ISO 26262 功能安全合规性问题。单级设计虽降低硬件复杂度，却加剧了数字域的 EMI 抑制、热管理接口和实时闭环控制的验证难度，需依赖 FPGA 原型进行早期架构探索与断言验证。该合作案例为验证团队提供了针对功率电子数字化控制的架构参考与痛点应对策略。
 
